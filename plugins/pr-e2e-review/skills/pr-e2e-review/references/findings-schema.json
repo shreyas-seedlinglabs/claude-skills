@@ -1,0 +1,174 @@
+{
+ "_about": "Annotated EXAMPLE of <qa-dir>/findings.json for scripts/build_report.py. Keys starting with _ are comments; the builder ignores them. Verdict, confidence and severity counts are COMPUTED — never type them.",
+ "meta": {
+  "title": "Invoice builder — PR #123 QA",
+  "env": "dev.example.com",
+  "build": "338d1b6",
+  "deploy_confirmed": true,
+  "date": "27 Nov 2026",
+  "tester": "Claude (pr-e2e-review)",
+  "roles": [
+   "admin"
+  ],
+  "mode": "full",
+  "_mode": "full | quick — quick downgrades a computed Ship to 'Ship with fixes — coverage partial'",
+  "prs": [
+   {
+    "number": 123,
+    "title": "feat(invoices): auto-fit line totals",
+    "author": "octocat",
+    "merged": "27 Nov, 15:56 IST",
+    "base": "develop"
+   }
+  ],
+  "notes": "optional free text under the header"
+ },
+ "verdict_reason": "One or two sentences: why this verdict. The verdict word itself is computed.",
+ "cases": [
+  {
+   "id": "T1",
+   "title": "Happy path: 3 line items, total 510",
+   "entry_point": "Create manually",
+   "risk": "HH",
+   "_risk": "impact then likelihood: HH HM HL MH MM ML LH LM LL; an HH case may not be NOT_TESTED for 'budget'",
+   "tag": "none",
+   "_tag": "none | creates | sends | costs, comma-joined allowed: 'creates,costs'",
+   "happy_path": true,
+   "_happy_path": "optional; a happy-path FAIL forces Block",
+   "result": "PASS",
+   "_result": "PASS | FAIL | BLOCKED | PARTIAL | NOT_TESTED",
+   "note": "Ready, exact. Split 17/12/12/10"
+  },
+  {
+   "id": "T10",
+   "title": "Draft reload keeps pins",
+   "entry_point": "Drafts",
+   "risk": "MM",
+   "tag": "none",
+   "result": "NOT_TESTED",
+   "note": "Not run",
+   "reason": "Deep link redirects; needs the Drafts tab",
+   "_reason": "required for NOT_TESTED and BLOCKED"
+  }
+ ],
+ "entry_points": [
+  {
+   "name": "Create manually",
+   "status": "tested",
+   "cases": [
+    "T1"
+   ],
+   "reason": ""
+  },
+  {
+   "name": "Drafts → reopen",
+   "status": "not tested",
+   "cases": [
+    "T10"
+   ],
+   "reason": "required when status is 'not tested' or 'not applicable'"
+  }
+ ],
+ "findings": [
+  {
+   "id": "F1",
+   "severity": "P1",
+   "_severity": "P0 | P1 | P2 | P3; sorted P0→P3 then id",
+   "title": "PDF summary contradicts the line items after a one-click fix",
+   "lenses": [
+    "Engineer",
+    "PM"
+   ],
+   "pr": "#795 (introduced)",
+   "confidence": "reproduced",
+   "_confidence": "reproduced | code-only; code-only allowed ONLY for P0/P1",
+   "steps": [
+    "Add 3 items (510)",
+    "Set limit to 500",
+    "Click fix: Remove 10 from item 1",
+    "Export PDF"
+   ],
+   "expected": "Summary: 3 items, 500",
+   "actual": "Summary: 3 items, 510",
+   "cause": "optional",
+   "fix": "Rebuild instructions in one place",
+   "copy": [
+    {
+     "current": "1 items",
+     "proposed": "1 item"
+    }
+   ],
+   "_copy": "optional",
+   "shots": [
+    {
+     "file": "F1-stale-instructions.jpg",
+     "caption": "Footer says Ready; instructions say 18"
+    }
+   ],
+   "_shots": "file is relative to <qa-dir>/shots/ and must exist. Every finding needs >=1 shot OR a shot_ref.",
+   "owner": "optional"
+  },
+  {
+   "id": "F13",
+   "severity": "P2",
+   "title": "Grammar bugs in auto-written instructions",
+   "lenses": [
+    "Designer"
+   ],
+   "pr": "#795",
+   "confidence": "reproduced",
+   "steps": [
+    "Add one item"
+   ],
+   "expected": "1 item",
+   "actual": "1 items",
+   "fix": "Pluralise by count",
+   "shots": [],
+   "shot_ref": "F1",
+   "_shot_ref": "only if that finding's shot VISIBLY shows THIS issue too (same screen is not enough) — otherwise take a new shot; renders Screenshot: see F1"
+  }
+ ],
+ "lens_summaries": {
+  "engineer": "…",
+  "designer": "…",
+  "pm": "…"
+ },
+ "good": [
+  "Totals are exact on every path tested."
+ ],
+ "cost": {
+  "capture": "not measured",
+  "_capture": "ledger read | network verified | perf-log only | not measured",
+  "rows": [
+   {
+    "case": "T7",
+    "tag": "creates,costs",
+    "work": "Generated Set A",
+    "calls": "3",
+    "tokens": "12k",
+    "cost": "₹4",
+    "source": "A",
+    "_source": "A | B | C | D (see cost-monitor.md)",
+    "expected": false,
+    "_expected": "false rows are highlighted",
+    "note": ""
+   }
+  ]
+ },
+ "test_data": [
+  "Draft invoice QA-2026-11-27-01 on dev — delete from Drafts"
+ ],
+ "console": [
+  "No errors in the armed pass"
+ ],
+ "network": [
+  "No /api/ failures"
+ ],
+ "dropped": [
+  "Leads not reproduced, with why"
+ ],
+ "recordings": [
+  "happy-path.gif (~/Downloads)"
+ ],
+ "_untested": "Anything not run is a case with result NOT_TESTED and a reason — never free text; confidence is counted from cases."
+}

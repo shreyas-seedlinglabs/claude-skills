@@ -1,0 +1,14 @@
+{
+  "name": "shreyas-skills",
+  "owner": { "name": "shreyas-seedlinglabs" },
+  "metadata": { "description": "Claude Code skills for QA and product teams." },
+  "plugins": [
+    {
+      "name": "pr-e2e-review",
+      "source": "./plugins/pr-e2e-review",
+      "description": "QA merged GitHub PRs end to end: live test in Chrome, engineer + designer + PM review, AI-cost tracking, HTML report with screenshots and a ship verdict.",
+      "version": "1.0.0",
+      "category": "testing"
+    }
+  ]
+}

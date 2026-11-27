@@ -1,0 +1,18 @@
+{
+  "name": "pr-e2e-review",
+  "version": "1.0.0",
+  "description": "QA merged GitHub PRs end to end: tests the shipped feature live in Chrome, reviews it as staff engineer, product designer and PM, tracks AI/paid-call cost, and builds an HTML report with screenshots and a ship verdict.",
+  "keywords": [
+    "qa",
+    "testing",
+    "pull-request",
+    "e2e",
+    "chrome",
+    "review"
+  ],
+  "author": {
+    "name": "shreyas-seedlinglabs",
+    "url": "https://github.com/shreyas-seedlinglabs"
+  },
+  "repository": "https://github.com/shreyas-seedlinglabs/claude-skills"
+}
